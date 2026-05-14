@@ -1,0 +1,15 @@
+# Ignorar entorno virtual
+venv/
+.env/
+
+# Ignorar base de datos local
+db.sqlite3
+
+# Ignorar cachés de Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Ignorar archivos de VSCode/IDE
+.vscode/
+.idea/

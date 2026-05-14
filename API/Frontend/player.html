@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reproduciendo · MatíasTube</title>
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="player-page">
+
+  <header class="site-header">
+    <nav class="nav-bar">
+      <div class="nav-logo" onclick="location.href='index.html'" role="button" tabindex="0" aria-label="Ir al inicio">
+        <span class="logo-icon">▶</span>
+        <span class="logo-text">Matías<strong>Tube</strong></span>
+      </div>
+      <div class="nav-back">
+        <a href="index.html" class="back-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="15 18 9 12 15 6"/>
+          </svg>
+          Volver al inicio
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="player-layout">
+
+    <!-- Columna principal: video + info + comentarios -->
+    <section class="video-section" aria-label="Reproductor de video">
+
+      <div class="video-wrapper">
+        <video id="videoPlayer" controls autoplay preload="metadata" aria-label="Reproductor"></video>
+      </div>
+
+      <div class="video-info">
+        <h1 id="videoTitle" class="video-title">Cargando...</h1>
+        <div class="video-meta">
+          <span id="videoBadge" class="badge"></span>
+          <span id="videoId" class="video-id-label"></span>
+        </div>
+      </div>
+
+      <!-- Sección de comentarios -->
+      <section class="comments-section" aria-label="Comentarios">
+        <h2 class="section-heading">Comentarios</h2>
+
+        <div class="comment-form-wrapper">
+          <textarea id="commentInput" placeholder="Escribe un comentario..." aria-label="Escribe un comentario" rows="3" maxlength="500"></textarea>
+          <button id="submitComment" class="btn-comment">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="22" y1="2" x2="11" y2="13"/>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+            </svg>
+            Comentar
+          </button>
+        </div>
+
+        <div id="commentsContainer" class="comments-list" aria-live="polite">
+          <!-- Los comentarios se insertan con JS -->
+        </div>
+      </section>
+
+    </section>
+
+    <!-- Columna lateral: recomendados -->
+    <aside class="recommendations" aria-label="Videos recomendados">
+      <h2 class="section-heading">A continuación</h2>
+      <div id="recommendationsContainer" class="rec-list" aria-live="polite">
+        <!-- Los recomendados se insertan con JS -->
+      </div>
+    </aside>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>MatíasTube · Proyecto académico · FastAPI + SQLite</p>
+  </footer>
+
+  <script src="js/player.js"></script>
+</body>
+</html>
